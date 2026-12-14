@@ -1,0 +1,35 @@
+
+// Projeto: Semaforo Arduino
+// LED vermelho: pino 6
+// LED amarelo: pino 5
+// LED verde: pino 4
+
+const int vermelho = 6;
+const int amarelo = 5;
+const int verde = 4;
+
+void setup() {
+  pinMode(vermelho, OUTPUT);
+  pinMode(amarelo, OUTPUT);
+  pinMode(verde, OUTPUT);
+}
+
+void loop() {
+
+  // Sinal verde: passagem liberada
+  digitalWrite(verde, HIGH);
+  digitalWrite(amarelo, LOW);
+  digitalWrite(vermelho, LOW);
+  delay(5000);
+
+  // Sinal amarelo: atenção
+  digitalWrite(verde, LOW);
+  digitalWrite(amarelo, HIGH);
+  delay(2000);
+
+  // Sinal vermelho: parada obrigatória
+  digitalWrite(amarelo, LOW);
+  digitalWrite(vermelho, HIGH);
+  delay(5000);
+
+}
