@@ -1,35 +1,60 @@
 
-// Projeto: Semaforo Arduino
-// LED vermelho: pino 6
-// LED amarelo: pino 5
-// LED verde: pino 4
 
-const int vermelho = 6;
-const int amarelo = 5;
-const int verde = 4;
+// SEMÁFORO DE VEÍCULOS E PEDESTRES
+
+// Semáforo dos carros
+const int carroVermelho = 6;
+const int carroVerde = 5;
+const int carroAmarelo = 4;
+
+// Semáforo dos pedestres
+const int pedestreVermelho = 7;
+const int pedestreVerde = 8;
 
 void setup() {
-  pinMode(vermelho, OUTPUT);
-  pinMode(amarelo, OUTPUT);
-  pinMode(verde, OUTPUT);
+  pinMode(carroVermelho, OUTPUT);
+  pinMode(carroVerde, OUTPUT);
+  pinMode(carroAmarelo, OUTPUT);
+
+  pinMode(pedestreVermelho, OUTPUT);
+  pinMode(pedestreVerde, OUTPUT);
 }
 
 void loop() {
 
-  // Sinal verde: passagem liberada
-  digitalWrite(verde, HIGH);
-  digitalWrite(amarelo, LOW);
-  digitalWrite(vermelho, LOW);
+  // 1. Carros passam / Pedestres aguardam
+  digitalWrite(carroVerde, HIGH);
+  digitalWrite(carroAmarelo, LOW);
+  digitalWrite(carroVermelho, LOW);
+
+  digitalWrite(pedestreVermelho, HIGH);
+  digitalWrite(pedestreVerde, LOW);
+
   delay(5000);
 
-  // Sinal amarelo: atenção
-  digitalWrite(verde, LOW);
-  digitalWrite(amarelo, HIGH);
+  // 2. Atenção: carros no amarelo
+  digitalWrite(carroVerde, LOW);
+  digitalWrite(carroAmarelo, HIGH);
+
   delay(2000);
 
-  // Sinal vermelho: parada obrigatória
-  digitalWrite(amarelo, LOW);
-  digitalWrite(vermelho, HIGH);
+  // 3. Carros param
+  digitalWrite(carroAmarelo, LOW);
+  digitalWrite(carroVermelho, HIGH);
+
+  delay(1000);
+
+  // 4. Pedestres podem atravessar
+  digitalWrite(pedestreVermelho, LOW);
+  digitalWrite(pedestreVerde, HIGH);
+
   delay(5000);
 
+  // 5. Pedestres aguardam novamente
+  digitalWrite(pedestreVerde, LOW);
+  digitalWrite(pedestreVermelho, HIGH);
+
+  delay(1000);
+
+  // Reinicia o ciclo
 }
